@@ -46,3 +46,19 @@ def test_td12_unreadable_task_file_is_an_error_message(run, tmp_path, monkeypatc
     code, out, err = run()
     assert (code, out) == (1, "")
     assert err.startswith("error: Permission denied - ")
+
+
+# TD6: task files were written in the system code page (cp1251 on Windows), not UTF-8.
+def test_td6_task_files_are_written_in_utf8(run, tmp_path):
+    run("Купить молоко")
+    assert (tmp_path / "test").read_bytes().decode("utf-8").startswith("Купить молоко | id:")
+    assert run("-q")[1] == "Купить молоко\n"
+
+
+def test_td6_legacy_cp1251_file_is_read_and_migrated(run, tmp_path, monkeypatch):
+    """A file written by t 1.x on a Russian Windows is still readable (ADR-003)."""
+    monkeypatch.setattr("locale.getpreferredencoding", lambda _do_setlocale=True: "cp1251")
+    (tmp_path / "test").write_bytes("Купить молоко\n".encode("cp1251"))
+    assert run("-q")[1] == "Купить молоко\n"
+    run("Second task")  # any change saves the list as UTF-8
+    assert "Купить молоко | id:" in (tmp_path / "test").read_bytes().decode("utf-8")

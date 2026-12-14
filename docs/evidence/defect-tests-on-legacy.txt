@@ -1,8 +1,10 @@
-# tests/test_defects.py run against the legacy code (git worktree of tag legacy-baseline), 2026-12-14T14:54:00+05:00
-# All five fail there and pass after B7 (see ci-local-B7.txt).
+# tests/test_defects.py run against the legacy code (git worktree of tag legacy-baseline), 2026-12-14T14:54:54+05:00
+# All seven fail there and pass after B7 and B8 (see ci-local-B8.txt).
 FAILED tests/test_defects.py::test_td7_invalid_regex_in_edit_is_an_error_message
 FAILED tests/test_defects.py::test_td8_directory_as_list_is_an_error_message
 FAILED tests/test_defects.py::test_td9_colon_inside_metadata_value - ValueErr...
 FAILED tests/test_defects.py::test_td9_pipe_in_hand_written_text - ValueError...
 FAILED tests/test_defects.py::test_td12_unreadable_task_file_is_an_error_message
-5 failed in 0.28s
+FAILED tests/test_defects.py::test_td6_task_files_are_written_in_utf8 - Unico...
+FAILED tests/test_defects.py::test_td6_legacy_cp1251_file_is_read_and_migrated
+7 failed in 0.33s
