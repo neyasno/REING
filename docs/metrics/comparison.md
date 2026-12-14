@@ -24,7 +24,7 @@ Same tools and versions ([baseline/tools.txt](baseline/tools.txt)), Windows 11, 
 
 | ID | Target | Result | Status |
 |---|---|---|---|
-| S1 | All regression tests and legacy cram tests pass | 23 / 23 regression tests pass unchanged before and after. Legacy cram tests: in the CI job `legacy-cram` (Linux); they could not run locally because the work machine has no working Linux environment | Met for pytest; cram: **check in the first GitHub Actions run** |
+| S1 | All regression tests and legacy cram tests pass | 23 / 23 regression tests pass unchanged before and after; all original cram tests pass in the CI job `legacy-cram` on Linux ([GitHub Actions run](../evidence/ci-github-run.txt)) | Met |
 | S2 | Coverage ≥ 90 % | 98 % | Met |
 | S3 | Separate modules; `_main` complexity ≤ 5 | 3 modules + CLI; `_main` = 3 | Met |
 | S4 | Pylint ≥ 9.5; no function above 11 | 10.00; maximum 11 | Met |
