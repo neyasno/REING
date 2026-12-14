@@ -1,6 +1,8 @@
 t
 =======
 
+[![CI](https://github.com/neyasno/REING/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/neyasno/REING/actions/workflows/ci.yml)
+
 `t` is a command-line todo list manager for people that want to *finish* tasks,
 not organize them.
 
