@@ -39,7 +39,7 @@ def test_directory_as_task_file_is_rejected(tmp_path):
 
 def test_taskdict_reads_and_writes(tmp_path):
     tasks = TaskDict(taskdir=str(tmp_path), name="test")
-    tasks.add_task("Sample one.", verbose=False, quiet=True)
+    tasks.add_task("Sample one.")
     tasks.write()
     again = TaskDict(taskdir=str(tmp_path), name="test")
     assert [t["text"] for t in again.tasks.values()] == ["Sample one."]
