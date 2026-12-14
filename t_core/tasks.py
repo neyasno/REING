@@ -1,7 +1,5 @@
 """Task logic: the TaskDict of one list and the shortest unique ID prefixes."""
 
-from __future__ import print_function
-
 import re
 
 from t_core import storage
@@ -81,17 +79,15 @@ class TaskDict(object):
         else:
             raise AmbiguousPrefix(prefix)
 
-    def add_task(self, text, verbose, quiet):
-        """Add a new, unfinished task with the given summary text."""
+    def add_task(self, text):
+        """Add a new, unfinished task with the given summary text; return its id."""
         task_id = storage.task_id(text)
         self.tasks[task_id] = {'id': task_id, 'text': text}
+        return task_id
 
-        if not quiet:
-            if verbose:
-                print(task_id)
-            else:
-                prefixes = _prefixes(self.tasks)
-                print(prefixes[task_id])
+    def prefixes(self):
+        """Return {id: shortest unique prefix} for the unfinished tasks."""
+        return _prefixes(self.tasks)
 
     def edit_task(self, prefix, text):
         """Edit the task with the given prefix.
@@ -133,20 +129,21 @@ class TaskDict(object):
         self.tasks.pop(self[prefix]['id'])
 
 
-    def print_list(self, kind='tasks', verbose=False, quiet=False, grep=''):
-        """Print out a nicely formatted list of unfinished tasks."""
-        tasks = dict(getattr(self, kind).items())
-        label = 'prefix' if not verbose else 'id'
+    def lines(self, kind='tasks', verbose=False, quiet=False, grep=''):
+        """Return the formatted lines of the unfinished (or done) tasks."""
+        tasks = getattr(self, kind)
+        if verbose:
+            labels = {task_id: task_id for task_id in tasks}
+        else:
+            labels = _prefixes(tasks)
 
-        if not verbose:
-            for task_id, prefix in _prefixes(tasks).items():
-                tasks[task_id]['prefix'] = prefix
-
-        plen = max(map(lambda t: len(t[label]), tasks.values())) if tasks else 0
-        for _, task in sorted(tasks.items()):
+        plen = max(map(len, labels.values())) if labels else 0
+        lines = []
+        for task_id, task in sorted(tasks.items()):
             if grep.lower() in task['text'].lower():
-                p = '%s - ' % task[label].ljust(plen) if not quiet else ''
-                print(p + task['text'])
+                p = '%s - ' % labels[task_id].ljust(plen) if not quiet else ''
+                lines.append(p + task['text'])
+        return lines
 
     def write(self, delete_if_empty=False):
         """Flush the finished and unfinished tasks to the files on disk."""

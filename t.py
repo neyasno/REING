@@ -2,10 +2,10 @@
 
 """t is for people that want do things, not organize their tasks."""
 
-from __future__ import with_statement, print_function
+from __future__ import print_function
 
+import argparse
 import sys
-from optparse import OptionParser, OptionGroup
 
 from t_core.errors import AmbiguousPrefix, UnknownPrefix, BadFile
 from t_core.tasks import TaskDict
@@ -17,80 +17,94 @@ def _die(message):
 
 def _build_parser():
     """Return a parser for the command-line interface."""
-    usage = "Usage: %prog [-t DIR] [-l LIST] [options] [TEXT]"
-    parser = OptionParser(usage=usage)
+    parser = argparse.ArgumentParser(
+        usage="%(prog)s [-t DIR] [-l LIST] [options] [TEXT]")
+    parser.add_argument("text", nargs="*", help=argparse.SUPPRESS)
 
-    actions = OptionGroup(parser, "Actions",
+    actions = parser.add_argument_group("Actions",
         "If no actions are specified the TEXT will be added as a new task.")
-    actions.add_option("-e", "--edit", dest="edit", default="",
-                       help="edit TASK to contain TEXT", metavar="TASK")
-    actions.add_option("-f", "--finish", dest="finish",
-                       help="mark TASK as finished", metavar="TASK")
-    actions.add_option("-r", "--remove", dest="remove",
-                       help="Remove TASK from list", metavar="TASK")
-    parser.add_option_group(actions)
+    actions.add_argument("-e", "--edit", dest="edit", default="",
+                         help="edit TASK to contain TEXT", metavar="TASK")
+    actions.add_argument("-f", "--finish", dest="finish",
+                         help="mark TASK as finished", metavar="TASK")
+    actions.add_argument("-r", "--remove", dest="remove",
+                         help="Remove TASK from list", metavar="TASK")
 
-    config = OptionGroup(parser, "Configuration Options")
-    config.add_option("-l", "--list", dest="name", default="tasks",
-                      help="work on LIST", metavar="LIST")
-    config.add_option("-t", "--task-dir", dest="taskdir", default="",
-                      help="work on the lists in DIR", metavar="DIR")
-    config.add_option("-d", "--delete-if-empty",
-                      action="store_true", dest="delete", default=False,
-                      help="delete the task file if it becomes empty")
-    parser.add_option_group(config)
+    config = parser.add_argument_group("Configuration Options")
+    config.add_argument("-l", "--list", dest="name", default="tasks",
+                        help="work on LIST", metavar="LIST")
+    config.add_argument("-t", "--task-dir", dest="taskdir", default="",
+                        help="work on the lists in DIR", metavar="DIR")
+    config.add_argument("-d", "--delete-if-empty",
+                        action="store_true", dest="delete", default=False,
+                        help="delete the task file if it becomes empty")
 
-    output = OptionGroup(parser, "Output Options")
-    output.add_option("-g", "--grep", dest="grep", default='',
-                      help="print only tasks that contain WORD", metavar="WORD")
-    output.add_option("-v", "--verbose",
-                      action="store_true", dest="verbose", default=False,
-                      help="print more detailed output (full task ids, etc)")
-    output.add_option("-q", "--quiet",
-                      action="store_true", dest="quiet", default=False,
-                      help="print less detailed output (no task ids, etc)")
-    output.add_option("--done",
-                      action="store_true", dest="done", default=False,
-                      help="list done tasks instead of unfinished ones")
-    parser.add_option_group(output)
+    output = parser.add_argument_group("Output Options")
+    output.add_argument("-g", "--grep", dest="grep", default='',
+                        help="print only tasks that contain WORD", metavar="WORD")
+    output.add_argument("-v", "--verbose",
+                        action="store_true", dest="verbose", default=False,
+                        help="print more detailed output (full task ids, etc)")
+    output.add_argument("-q", "--quiet",
+                        action="store_true", dest="quiet", default=False,
+                        help="print less detailed output (no task ids, etc)")
+    output.add_argument("--done",
+                        action="store_true", dest="done", default=False,
+                        help="list done tasks instead of unfinished ones")
 
     return parser
 
+
+def _finish(td, options):
+    td.finish_task(options.finish)
+
+def _remove(td, options):
+    td.remove_task(options.remove)
+
+def _edit(td, options):
+    td.edit_task(options.edit, options.text)
+
+def _add(td, options):
+    task_id = td.add_task(options.text)
+    if not options.quiet:
+        print(task_id if options.verbose else td.prefixes()[task_id])
+
+# Commands that change the list, in order of precedence: (option, function).
+# When none of the options is given, the tasks are listed.
+_COMMANDS = (('finish', _finish), ('remove', _remove),
+             ('edit', _edit), ('text', _add))
+
+_ERRORS = {
+    AmbiguousPrefix: lambda e: 'the ID "%s" matches more than one task' % e.prefix,
+    UnknownPrefix: lambda e: 'the ID "%s" does not match any task' % e.prefix,
+    BadFile: lambda e: '%s - %s' % (e.problem, e.path),
+}
+
+
+def _run(td, options):
+    """Run the command selected by the options."""
+    for option, command in _COMMANDS:
+        if getattr(options, option):
+            command(td, options)
+            td.write(options.delete)
+            return
+    kind = 'done' if options.done else 'tasks'
+    for line in td.lines(kind, options.verbose, options.quiet, options.grep):
+        print(line)
+
 def _main():
     """Run the command-line interface."""
-    (options, args) = _build_parser().parse_args()
+    options = _build_parser().parse_intermixed_args()
+    options.text = ' '.join(options.text).strip()
 
-    td = TaskDict(taskdir=options.taskdir, name=options.name)
-    text = ' '.join(args).strip()
-
-    if '\n' in text:
+    if '\n' in options.text:
         _die('task text cannot contain newlines')
 
+    td = TaskDict(taskdir=options.taskdir, name=options.name)
     try:
-        if options.finish:
-            td.finish_task(options.finish)
-            td.write(options.delete)
-        elif options.remove:
-            td.remove_task(options.remove)
-            td.write(options.delete)
-        elif options.edit:
-            td.edit_task(options.edit, text)
-            td.write(options.delete)
-        elif text:
-            td.add_task(text, verbose=options.verbose, quiet=options.quiet)
-            td.write(options.delete)
-        else:
-            kind = 'tasks' if not options.done else 'done'
-            td.print_list(kind=kind, verbose=options.verbose, quiet=options.quiet,
-                          grep=options.grep)
-    except AmbiguousPrefix:
-        e = sys.exc_info()[1]
-        _die('the ID "%s" matches more than one task' % e.prefix)
-    except UnknownPrefix:
-        e = sys.exc_info()[1]
-        _die('the ID "%s" does not match any task' % e.prefix)
-    except BadFile as e:
-        _die('%s - %s' % (e.problem, e.path))
+        _run(td, options)
+    except tuple(_ERRORS) as e:
+        _die(_ERRORS[type(e)](e))
 
 
 if __name__ == '__main__':
