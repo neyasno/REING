@@ -79,6 +79,7 @@ The single hotspot is `t.py` (most changes × highest complexity). Inside it, th
 | TD9 | `:` inside metadata crashes the parser | Defect | Medium |
 | TD10 | Tests only in cram: no Windows, no coverage | Test debt | High |
 | TD11 | Bandit flags SHA1 (used only for IDs, not for security) | Security finding | Low |
+| TD12 | Unreadable task file crashes with a traceback (found later by the regression tests, B2) | Defect | Medium |
 
 Reproduction of TD6–TD9 on the baseline (Python 3.12, Windows 11):
 

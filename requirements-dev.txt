@@ -1,0 +1,8 @@
+# Development and CI tools only. The program itself needs no packages.
+pytest==9.2.0
+pytest-cov==7.1.0
+pylint==4.2.0
+radon==6.0.1
+bandit==1.9.4
+pip-audit==2.10.1
+cram==0.7
