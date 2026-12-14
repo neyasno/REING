@@ -10,6 +10,7 @@ setup(
     author_email='steve@stevelosh.com',
     url='https://hg.stevelosh.com/t',
     py_modules=['t'],
+    packages=['t_core'],
     entry_points={
         'console_scripts': [
             't = t:_main',
