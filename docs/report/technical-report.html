@@ -39,7 +39,7 @@
     <tr><td><b>Group</b></td><td>[Group]</td></tr>
     <tr><td><b>Topic</b></td><td>No. 2 — Technical debt management and refactoring</td></tr>
     <tr><td><b>System</b></td><td><code>t</code> by Steve Losh, MIT licence, upstream <code>github.com/sjl/t</code></td></tr>
-    <tr><td><b>Repository</b></td><td>[URL of the project repository]</td></tr>
+    <tr><td><b>Repository</b></td><td>https://github.com/neyasno/REING</td></tr>
     <tr><td><b>Versions</b></td><td>before: tag <code>legacy-baseline</code> (815ccaf) · after: tag <code>v2.0.0</code></td></tr>
     <tr><td><b>Date</b></td><td>December 2026</td></tr>
   </table>
@@ -389,7 +389,7 @@ task files are opened with an explicit encoding (UTF-8, fallback to the system e
 </div>
 <p>Quality gates were introduced at the legacy level and raised as the code improved (a <i>ratchet</i>): pylint started at
 <code>--fail-under 8.5</code> and bandit skipped the known SHA1 finding in B3; both were tightened in B6 (pylint 9.5, no skips).
-Every CI step was also run locally for each change; the logs are in <code>docs/evidence/ci-local-B3…B8.txt</code>.
+Every CI step was also run locally for each change (logs in <code>docs/evidence/ci-local-B3…B8.txt</code>); the GitHub Actions run of the release passed all five jobs (<code>docs/evidence/ci-github-run.txt</code>).
 Release <code>v2.0.0</code>: version in <code>setup.py</code>, <code>CHANGELOG.md</code>, annotated tag, README with upgrade and rollback notes.</p>
 
 <!-- ================================================================== -->
@@ -413,7 +413,7 @@ Release <code>v2.0.0</code>: version in <code>setup.py</code>, <code>CHANGELOG.m
 <h3>6.2 Success criteria</h3>
 <table>
 <tr><th>ID</th><th>Criterion</th><th>Result</th><th>Status</th></tr>
-<tr><td>S1</td><td>Regression and legacy tests pass</td><td>23/23 regression tests unchanged; cram tests run in CI (Linux)</td><td class="warn">Met for pytest; cram to be confirmed in the first GitHub run</td></tr>
+<tr><td>S1</td><td>Regression and legacy tests pass</td><td>23/23 regression tests unchanged; all original cram tests pass in the GitHub Actions job <code>legacy-cram</code> (Linux)</td><td class="ok">Met</td></tr>
 <tr><td>S2</td><td>Coverage ≥ 90 %</td><td>98 %</td><td class="ok">Met</td></tr>
 <tr><td>S3</td><td>Modules separated; <code>_main</code> ≤ 5</td><td>3 modules + CLI; 3</td><td class="ok">Met</td></tr>
 <tr><td>S4</td><td>Pylint ≥ 9.5; max complexity ≤ 11</td><td>10.00; 11</td><td class="ok">Met</td></tr>
@@ -445,11 +445,11 @@ rolled-back code, and a <code>git revert</code> of the B8 merge on a throw-away 
 <p>The project shows that even a small legacy tool carries measurable debt and real defects, and that a test-first, incremental strategy
 removes them without changing behaviour. The governance artifacts were used, not just written: the backlog drove the branches and commit
 messages, the risk register predicted the encoding problem that the rollback drill then confirmed, and the gates were enforced by CI.
-All five objectives were met; one evidence item (cram tests in the GitHub run) is pending publication of the repository.</p>
+All five objectives and all eight success criteria were met; the GitHub Actions run of the pipeline passed all five jobs (lint, tests on Linux and Windows, legacy-cram, security).</p>
 
 <h3>7.2 Limitations</h3>
 <ul>
-<li>The legacy cram tests could not be run on the Windows work machine; they run only in the CI job on Linux.</li>
+<li>The legacy cram tests do not run on Windows; they run in the CI job on Linux.</li>
 <li>Data rollback is manual (backup copy); there is no automatic down-migration of the encoding.</li>
 <li>Help and usage texts changed slightly with <code>argparse</code>.</li>
 <li>Stakeholder needs were derived from the repository history and the README, not from interviews.</li>
