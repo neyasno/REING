@@ -31,19 +31,22 @@ def task_from_taskline(taskline):
     A taskline can also consist of only summary text, in which case the id
     and other metadata will be generated when the line is read.  This is
     supported to enable editing of the taskfile with a simple text editor.
+    If the part after the last '|' is not valid metadata, the whole line is
+    the summary text.
     """
     if taskline.strip().startswith('#'):
         return None
     if '|' in taskline:
         text, _, meta = taskline.rpartition('|')
-        task = { 'text': text.strip() }
-        for piece in meta.strip().split(','):
-            label, data = piece.split(':')
-            task[label.strip()] = data.strip()
-    else:
-        text = taskline.strip()
-        task = { 'id': task_id(text), 'text': text }
-    return task
+        pieces = [piece.split(':', 1) for piece in meta.strip().split(',')]
+        if all(len(piece) == 2 for piece in pieces):
+            task = {label.strip(): data.strip() for label, data in pieces}
+            task['text'] = text.strip()
+            task.setdefault('id', task_id(task['text']))
+            return task
+    # No (valid) metadata: the whole line is the task text.
+    text = taskline.strip()
+    return {'id': task_id(text), 'text': text}
 
 def tasklines_from_tasks(tasks):
     """Parse a list of tasks into tasklines suitable for writing."""
@@ -63,7 +66,7 @@ def task_file_paths(taskdir, name):
     for kind, filename in (('tasks', name), ('done', f'.{name}.done')):
         path = os.path.join(os.path.expanduser(taskdir), filename)
         if os.path.isdir(path):
-            raise InvalidTaskfile
+            raise InvalidTaskfile(path)
         paths[kind] = path
     return paths
 

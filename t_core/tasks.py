@@ -3,7 +3,7 @@
 import re
 
 from t_core import storage
-from t_core.errors import AmbiguousPrefix, UnknownPrefix
+from t_core.errors import AmbiguousPrefix, InvalidPattern, UnknownPrefix
 
 
 def _prefixes(ids):
@@ -101,7 +101,10 @@ class TaskDict:
         if text.startswith('s/') or text.startswith('/'):
             text = re.sub('^s?/', '', text).rstrip('/')
             find, _, repl = text.partition('/')
-            text = re.sub(find, repl, task['text'])
+            try:
+                text = re.sub(find, repl, task['text'])
+            except re.error as e:
+                raise InvalidPattern(find, str(e)) from e
 
         task['text'] = text
         task['id'] = storage.task_id(text)
