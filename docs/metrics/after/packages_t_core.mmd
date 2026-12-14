@@ -1,0 +1,17 @@
+classDiagram
+  class t {
+  }
+  class t_core {
+  }
+  class errors {
+  }
+  class storage {
+  }
+  class tasks {
+  }
+  t --> errors
+  t --> tasks
+  storage --> errors
+  tasks --> t_core
+  tasks --> errors
+  tasks --> storage
