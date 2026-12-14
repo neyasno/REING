@@ -33,7 +33,7 @@ Every commit message refers to its backlog ID (for example `B4: ...`), which giv
 | B4 | As a maintainer I want storage, task logic and CLI in separate modules | TD1, TD2 | Must | 3 modules + thin CLI; all tests unchanged and green |
 | B5 | As a maintainer I want a simple CLI dispatcher on `argparse` | TD3, TD5 | Must | `_main` complexity ≤ 5; all CLI tests green |
 | B6 | As a maintainer I want Python 2 leftovers removed | TD4, TD11 | Should | No `__future__`, `object` base, old `super()`; bandit 0 High |
-| B7 | As a user I want clear error messages instead of tracebacks | TD7, TD8, TD9 | Should | Each case returns `error: ...` and exit code 1 |
+| B7 | As a user I want clear error messages instead of tracebacks | TD7, TD8, TD9, TD12 | Should | Each case returns `error: ...` and exit code 1 |
 | B8 | As a user I want UTF-8 task files that work on every OS, with old files still readable | TD6 | Should | New files are UTF-8; old cp1251 files are still read |
 | B9 | As a user I want a versioned release and a way back | — | Must | Tag `v2.0.0`, CHANGELOG, rollback procedure tested |
 | B10 | As the examiner I want before/after evidence and a report | — | Must | Comparison table, report, slides |

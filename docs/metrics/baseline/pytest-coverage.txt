@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ne_yasno\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\fe6dddbf-ad89-4811-91d6-2aaf6f4bb370\db6a9fb0-1921-4a99-b7c6-a61ed6b322d5\scratch-2026-12-14-0aef8c\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\ne_yasno\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\fe6dddbf-ad89-4811-91d6-2aaf6f4bb370\db6a9fb0-1921-4a99-b7c6-a61ed6b322d5\scratch-2026-12-14-0aef8c\t
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 23 items
+
+tests/test_cli.py::test_empty_list_prints_nothing_and_creates_no_files PASSED [  4%]
+tests/test_cli.py::test_add_prints_shortest_unique_prefix PASSED         [  8%]
+tests/test_cli.py::test_list_is_sorted_by_id PASSED                      [ 13%]
+tests/test_cli.py::test_add_verbose_prints_full_id_and_quiet_prints_nothing PASSED [ 17%]
+tests/test_cli.py::test_list_verbose_and_quiet PASSED                    [ 21%]
+tests/test_cli.py::test_prefixes_are_padded_to_the_same_width PASSED     [ 26%]
+tests/test_cli.py::test_grep_filters_case_insensitively PASSED           [ 30%]
+tests/test_cli.py::test_options_and_text_can_be_mixed PASSED             [ 34%]
+tests/test_cli.py::test_task_file_format PASSED                          [ 39%]
+tests/test_cli.py::test_manually_written_file_without_ids PASSED         [ 43%]
+tests/test_cli.py::test_custom_ids_and_comments_in_file PASSED           [ 47%]
+tests/test_cli.py::test_legacy_file_keeps_its_ids PASSED                 [ 52%]
+tests/test_cli.py::test_separate_task_directories PASSED                 [ 56%]
+tests/test_cli.py::test_separate_lists_in_one_directory PASSED           [ 60%]
+tests/test_cli.py::test_finish_moves_task_to_done_file PASSED            [ 65%]
+tests/test_cli.py::test_finish_with_delete_if_empty_removes_file PASSED  [ 69%]
+tests/test_cli.py::test_remove_deletes_task_without_marking_done PASSED  [ 73%]
+tests/test_cli.py::test_edit_replaces_text_and_id PASSED                 [ 78%]
+tests/test_cli.py::test_edit_with_substitution PASSED                    [ 82%]
+tests/test_cli.py::test_unknown_prefix PASSED                            [ 86%]
+tests/test_cli.py::test_ambiguous_prefix PASSED                          [ 91%]
+tests/test_cli.py::test_full_id_is_accepted_even_if_it_prefixes_another PASSED [ 95%]
+tests/test_cli.py::test_newline_in_text_is_rejected PASSED               [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name    Stmts   Miss  Cover   Missing
+-------------------------------------
+t.py      195     14    93%   31-33, 114-115, 142, 151-152, 246, 253-254, 338-339, 343
+-------------------------------------
+TOTAL     195     14    93%
+============================= 23 passed in 0.29s ==============================

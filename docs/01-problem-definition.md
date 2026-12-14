@@ -56,7 +56,7 @@ As a result, changes are slow and risky, and new contributors cannot check their
 |---|---|---|---|
 | O1 | Make the code modular and easier to maintain | Number of responsibilities per module; complexity of `_main` | Storage, task logic and CLI in separate modules; `_main` complexity ≤ 5 (was 10) |
 | O2 | Add an automated regression safety net | Python tests + line coverage, runs on Windows and Linux | ≥ 90 % coverage; all legacy cram tests still pass |
-| O3 | Remove outdated code and known defects | Pylint score; reproducible defects TD6–TD9 | Pylint ≥ 9.5 (was 8.82); 0 of the 4 defects reproducible |
+| O3 | Remove outdated code and known defects | Pylint score; reproducible defects TD6–TD9 | Pylint ≥ 9.5 (was 8.82); 0 of the 5 defects (TD6–TD9, TD12) reproducible |
 | O4 | Automate quality and security checks | CI pipeline on every push / pull request | Lint, tests, coverage, bandit, pip-audit run automatically |
 | O5 | Safe release | Release tag and tested rollback procedure | `v2.0.0` released; rollback to `legacy-baseline` demonstrated |
 

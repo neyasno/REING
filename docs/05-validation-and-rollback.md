@@ -10,7 +10,7 @@ The release `v2.0.0` is accepted only if all criteria hold. Results: [metrics/co
 | S2 | Test coverage | ≥ 90 % line coverage | `pytest --cov` in CI |
 | S3 | Modularity | Storage, task logic, CLI in separate modules; `_main` complexity ≤ 5 | Code structure, `radon cc` |
 | S4 | Code quality | Pylint ≥ 9.5; no function worse than the baseline maximum (11) | `pylint`, `radon cc` |
-| S5 | Defects | TD6–TD9 not reproducible | Dedicated regression tests |
+| S5 | Defects | TD6–TD9 and TD12 not reproducible | Dedicated regression tests |
 | S6 | Security | Bandit: 0 High / Medium; pip-audit: 0 known vulnerabilities | CI job `security` |
 | S7 | Compatibility | Task files written by the legacy version are read with the same IDs | Regression tests with legacy files |
 | S8 | Recoverability | Rollback to `legacy-baseline` done and verified in under 5 minutes | Rollback drill, log in `docs/evidence/` |

@@ -39,3 +39,4 @@ Raw tool output is in this folder; tool versions are in `tools.txt`.
 | TD9 | Metadata containing `:` crashes the parser (`ValueError`) | Bug / robustness | `t.py:67`, manual test |
 | TD10 | Tests are cram shell scripts: they do not run on Windows and give no coverage | Test debt | cram fails on Windows |
 | TD11 | SHA1 flagged by bandit (used only as an ID, not for security) | Security finding (false positive to document) | bandit B324 |
+| TD12 | An unreadable task file crashes with a `BadFile` traceback: `TaskDict` is created outside the `try` block in `_main` | Bug / error handling | found by the new regression tests (B2) |
