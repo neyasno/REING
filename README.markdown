@@ -67,16 +67,17 @@ a merge conflict because the list is sorted.
 Installing t
 ------------
 
-`t` requires [Python][] 2.5 or newer, and some form of UNIX-like shell (bash
-works well).  It works on Linux, OS X, and Windows (with [Cygwin][]).
+`t` 2.x requires [Python][] 3.9 or newer and no other packages.  It works on
+Linux, macOS and Windows.  (Version 1.x supported Python 2.5+; use the tag
+`legacy-baseline` if you need it.)
 
 [Python]: http://python.org/
-[Cygwin]: http://www.cygwin.com/
 
 Installing and setting up `t` will take about one minute.
 
-First, download the newest version or clone the Mercurial repository
-(`hg clone https://hg.stevelosh.com/t/`).  Put it anywhere you like.
+First, download the newest version or clone the repository
+(`git clone <repository URL>`).  Put it anywhere you like.  Keep `t.py` and the
+`t_core` folder together.
 
 Next, decide where you want to keep your todo lists.  I put mine in `~/tasks`.
 Create that directory:
@@ -222,3 +223,51 @@ request.
 
 [Mercurial repository]: https://hg.stevelosh.com/t/
 [git mirror]: http://github.com/sjl/t/
+
+
+Reengineering project (version 2.0)
+-----------------------------------
+
+This repository is the subject of a software reengineering course project.
+Version 2.0 keeps the behaviour, the file format and the options of 1.x, and
+modernizes the code.  Documentation and evidence are in [docs/](docs/):
+
+* [Problem definition](docs/01-problem-definition.md),
+  [current state](docs/02-current-state.md),
+  [governance plan](docs/03-governance-plan.md),
+  [modernization strategy](docs/04-modernization-strategy.md) and [ADRs](docs/adr/),
+  [validation and rollback](docs/05-validation-and-rollback.md)
+* Metrics: [baseline](docs/metrics/baseline/), [after](docs/metrics/after/),
+  [comparison](docs/metrics/comparison.md); logs in [docs/evidence](docs/evidence/)
+* Changes per version: [CHANGELOG.md](CHANGELOG.md)
+
+### Code structure
+
+    t.py               command line (argparse, commands, error messages)
+    t_core/tasks.py    task logic (TaskDict, ID prefixes)
+    t_core/storage.py  task-file format, paths, reading and writing (UTF-8)
+    t_core/errors.py   exceptions
+    tests/             pytest tests (test_*.py) and the original cram tests (*.t)
+
+### Running the tests and checks
+
+    python -m venv venv
+    venv/bin/pip install -r requirements-dev.txt      # Windows: venv\Scripts\pip
+    venv/bin/pytest -v --cov=t --cov=t_core            # tests and coverage
+    venv/bin/pylint t.py t_core                        # code quality
+    venv/bin/bandit -r t.py t_core                     # security (code)
+    venv/bin/pip-audit -r requirements-dev.txt         # security (dependencies)
+    venv/bin/cram tests                                # original tests (Linux/macOS)
+
+The same checks run in GitHub Actions on every push and pull request
+(`.github/workflows/ci.yml`).
+
+### Upgrading from 1.x and rolling back
+
+1. Back up your task directory first, for example `cp -r ~/tasks ~/tasks-backup`.
+   Version 2.0 saves task files in UTF-8; files with non-English text written by
+   1.x on Windows are converted the first time the list changes.
+2. Update the code (`git pull`, or `git checkout v2.0.0`).
+
+To go back to 1.x: `git checkout legacy-baseline` and, if non-English text looks
+wrong, restore the backup copy.  Details: [docs/05-validation-and-rollback.md](docs/05-validation-and-rollback.md).

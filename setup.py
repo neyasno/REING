@@ -2,7 +2,7 @@ from setuptools import setup
 
 setup(
     name='t',
-    version='1.2.0',
+    version='2.0.0',
     author='Steve Losh',
     author_email='steve@stevelosh.com',
     url='https://hg.stevelosh.com/t',
