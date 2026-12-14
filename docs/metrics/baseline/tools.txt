@@ -1,0 +1,5 @@
+Python Python 3.12.10 on Windows 11, 2026-12-14
+Name: radon Version: 6.0.1
+Name: pylint Version: 4.2.0
+Name: bandit Version: 1.9.4
+Name: pip_audit Version: 2.10.1

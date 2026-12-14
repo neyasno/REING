@@ -1,0 +1,28 @@
+************* Module t
+t.py:7:0: C0410: Multiple imports on one line (os, re, sys, hashlib) (multiple-imports)
+t.py:14:4: W0107: Unnecessary pass statement (unnecessary-pass)
+t.py:19:8: R1725: Consider using Python 3 style super() without arguments (super-with-arguments)
+t.py:25:8: R1725: Consider using Python 3 style super() without arguments (super-with-arguments)
+t.py:31:8: R1725: Consider using Python 3 style super() without arguments (super-with-arguments)
+t.py:61:4: R1705: Unnecessary "elif" after "return", replace only that "elif" with "if" (no-else-return)
+t.py:81:29: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:82:25: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:96:8: W0622: Redefining built-in 'id' (redefined-builtin)
+t.py:125:0: R0205: Class 'TaskDict' inherits from object, can be safely removed from bases in python3 (useless-object-inheritance)
+t.py:138:50: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:145:25: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
+t.py:152:20: W0707: Consider explicitly re-raising using 'raise BadFile(path, e.strerror) from e' (raise-missing-from)
+t.py:163:34: C0201: Consider iterating the dictionary directly instead of calling .keys() (consider-iterating-dictionary)
+t.py:164:8: R1705: Unnecessary "elif" after "return", replace only that "elif" with "if" (no-else-return)
+t.py:237:20: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:242:50: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:250:25: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
+t.py:254:20: W0707: Consider explicitly re-raising using 'raise BadFile(path, e.strerror) from e' (raise-missing-from)
+t.py:261:21: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:334:13: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:337:13: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+t.py:339:13: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+
+-----------------------------------------------------------------------------------------------------
+Your code has been rated at 8.82/10 (previous run: 8.82/10, +0.00) -- below fail-under threshold (10)
+
