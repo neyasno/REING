@@ -1,7 +1,5 @@
 """Task files: paths, the text format and reading / writing."""
 
-from __future__ import with_statement
-
 import hashlib
 import os
 from operator import itemgetter
@@ -12,10 +10,10 @@ from t_core.errors import BadFile, InvalidTaskfile
 def task_id(text):
     """Return a hash of the given text for use as an id.
 
-    Currently SHA1 hashing is used.  It should be plenty for our purposes.
+    SHA1 is used only to build IDs, not for security (usedforsecurity=False).
 
     """
-    return hashlib.sha1(text.encode('utf-8')).hexdigest()
+    return hashlib.sha1(text.encode('utf-8'), usedforsecurity=False).hexdigest()
 
 def task_from_taskline(taskline):
     """Parse a taskline (from a task file) and return a task.
@@ -36,7 +34,7 @@ def task_from_taskline(taskline):
     """
     if taskline.strip().startswith('#'):
         return None
-    elif '|' in taskline:
+    if '|' in taskline:
         text, _, meta = taskline.rpartition('|')
         task = { 'text': text.strip() }
         for piece in meta.strip().split(','):
@@ -54,15 +52,15 @@ def tasklines_from_tasks(tasks):
 
     for task in tasks:
         meta = [m for m in task.items() if m[0] != 'text']
-        meta_str = ', '.join('%s:%s' % m for m in meta)
-        tasklines.append('%s | %s\n' % (task['text'], meta_str))
+        meta_str = ', '.join(f'{label}:{value}' for label, value in meta)
+        tasklines.append(f"{task['text']} | {meta_str}\n")
 
     return tasklines
 
 def task_file_paths(taskdir, name):
     """Return {'tasks': path, 'done': path} for the list `name` in `taskdir`."""
     paths = {}
-    for kind, filename in (('tasks', name), ('done', '.%s.done' % name)):
+    for kind, filename in (('tasks', name), ('done', f'.{name}.done')):
         path = os.path.join(os.path.expanduser(taskdir), filename)
         if os.path.isdir(path):
             raise InvalidTaskfile
@@ -79,8 +77,8 @@ def read_tasks(path):
                 for task in map(task_from_taskline, tls):
                     if task is not None:
                         tasks[task['id']] = task
-        except IOError as e:
-            raise BadFile(path, e.strerror)
+        except OSError as e:
+            raise BadFile(path, e.strerror) from e
     return tasks
 
 def write_tasks(path, tasks, delete_if_empty=False):
@@ -91,8 +89,8 @@ def write_tasks(path, tasks, delete_if_empty=False):
             with open(path, 'w') as tfile:
                 for taskline in tasklines_from_tasks(tasks):
                     tfile.write(taskline)
-        except IOError as e:
-            raise BadFile(path, e.strerror)
+        except OSError as e:
+            raise BadFile(path, e.strerror) from e
 
     elif not tasks and os.path.isfile(path):
         os.remove(path)
