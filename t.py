@@ -5,7 +5,8 @@
 import argparse
 import sys
 
-from t_core.errors import AmbiguousPrefix, UnknownPrefix, BadFile
+from t_core.errors import (AmbiguousPrefix, BadFile, InvalidPattern,
+                           InvalidTaskfile, UnknownPrefix)
 from t_core.tasks import TaskDict
 
 
@@ -76,6 +77,8 @@ _ERRORS = {
     AmbiguousPrefix: lambda e: f'the ID "{e.prefix}" matches more than one task',
     UnknownPrefix: lambda e: f'the ID "{e.prefix}" does not match any task',
     BadFile: lambda e: f'{e.problem} - {e.path}',
+    InvalidTaskfile: lambda e: f'{e.path} is a directory, not a task file',
+    InvalidPattern: lambda e: f'invalid pattern "{e.pattern}": {e.problem}',
 }
 
 
@@ -98,10 +101,11 @@ def _main():
     if '\n' in options.text:
         _die('task text cannot contain newlines')
 
-    td = TaskDict(taskdir=options.taskdir, name=options.name)
     try:
+        td = TaskDict(taskdir=options.taskdir, name=options.name)
         _run(td, options)
-    except (AmbiguousPrefix, UnknownPrefix, BadFile) as e:
+    except (AmbiguousPrefix, UnknownPrefix, BadFile,
+            InvalidTaskfile, InvalidPattern) as e:
         _die(_ERRORS[type(e)](e))
 
 
