@@ -1,0 +1,56 @@
+# Rollback drill, 2026-12-14T14:56:47+05:00, Windows 11 / Python 3.12 (system code page cp1251)
+# Code: git worktrees of tags legacy-baseline (t 1.2) and v2.0.0. Task directory: a temporary folder.
+
+## 1. A user works with t 1.x
+$ t Buy milk ; t Купить хлеб ; t
+a
+b
+a - Buy milk
+b - Купить хлеб
+file encoding: ISO-8859 text, with CRLF line terminators
+
+## 2. Backup before the upgrade (rollback procedure, step 1)
+$ cp -r tasks tasks-backup
+backup done
+
+## 3. Upgrade to v2.0.0 and keep working
+$ t (v2)
+a - Buy milk
+b - Купить хлеб
+$ t Write report (v2)
+1
+1 - Write report
+a - Buy milk
+b - Купить хлеб
+file encoding after the change: Unicode text, UTF-8 text, with CRLF line terminators
+
+## 4. Problem reported -> roll back the code to legacy-baseline
+$ git checkout legacy-baseline   (here: the legacy worktree)
+$ t (1.x) on the migrated UTF-8 file
+1 - Write report
+a - Buy milk
+b - РљСѓРїРёС‚СЊ С…Р»РµР±
+-> non-English text is shown wrongly by 1.x after the UTF-8 migration (expected, ADR-003)
+
+## 5. Restore the data backup (rollback procedure, data step)
+$ rm -r tasks && cp -r tasks-backup tasks
+$ t (1.x)
+a - Buy milk
+b - Купить хлеб
+rollback duration (code + data + check): 1 s
+
+## 6. Verification: legacy tests on the rolled-back code
+$ pytest tests/test_cli.py (legacy worktree)
+23 passed in 0.17s
+
+## 7. Repository rollback of one merged change (maintainer), on a throw-away branch
+$ git switch -c rollback-demo master && git revert -m 1 371d77b --no-edit   # undo merge of B8
+[rollback-demo 7c35bc6] Revert "Merge branch 'fix/B8-utf8-task-files' (B8)"
+ Date: Mon Dec 14 14:56:56 2026 +0500
+$ git log --oneline -2
+7c35bc6 Revert "Merge branch 'fix/B8-utf8-task-files' (B8)"
+1e3731d Merge branch 'release/B9-v2.0.0' (B9)
+$ pytest -q
+35 passed in 0.23s
+$ git switch master && git branch -D rollback-demo   # demo only, master unchanged
+Deleted branch rollback-demo (was 7c35bc6).

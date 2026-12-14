@@ -1,0 +1,32 @@
+classDiagram
+  class AmbiguousPrefix {
+    prefix
+  }
+  class BadFile {
+    path
+    problem
+  }
+  class InvalidPattern {
+    pattern
+    problem
+  }
+  class InvalidTaskfile {
+    path
+  }
+  class TaskDict {
+    done : dict
+    name : str
+    paths : dict
+    taskdir : str
+    tasks : dict
+    add_task(text)
+    edit_task(prefix, text)
+    finish_task(prefix)
+    lines(kind, verbose, quiet, grep)
+    prefixes()
+    remove_task(prefix)
+    write(delete_if_empty)
+  }
+  class UnknownPrefix {
+    prefix
+  }

@@ -69,27 +69,20 @@ With about 8 hours per week this fits the 6-week schedule below.
 
 ## Schedule
 
-```mermaid
-gantt
-    dateFormat  YYYY-MM-DD
-    axisFormat  %d %b
-    section Analysis
-    B1 Baseline and debt analysis     :a1, 2026-11-02, 7d
-    section Design
-    Strategy and ADRs                 :d1, after a1, 7d
-    section Iteration 1
-    B2 Regression tests               :i1, after d1, 4d
-    B3 CI pipeline                    :i2, after i1, 3d
-    section Iteration 2
-    B4 Split modules                  :i3, after i2, 3d
-    B5 argparse + dispatcher          :i4, after i3, 2d
-    B6 Python 3 cleanup               :i5, after i4, 1d
-    B7 Error handling                 :i6, after i5, 1d
-    B8 UTF-8 files                    :i7, after i6, 1d
-    section Evaluation and release
-    B9 Release and rollback test      :r1, after i7, 3d
-    B10 Metrics, report, slides       :r2, after r1, 7d
-```
+Planned in weeks from the project start (about 8 hours per week).
+
+| Week | Phase | Backlog items | Gate at the end |
+|---|---|---|---|
+| 1 | Analysis | B1 | Baseline metrics and debt list |
+| 2 | Design | strategy, ADRs | Strategy accepted |
+| 3 | Iteration 1 | B2, B3 | Tests green on legacy code, CI running |
+| 4 | Iteration 2 | B4, B5, B6, B7, B8 | All tests green, quality gates raised |
+| 5 | Evaluation and release | B9 | Success criteria met, rollback tested, `v2.0.0` |
+| 6 | Reporting | B10 | Report and slides |
+
+**Plan vs actual.** The implementation was done with AI assistance (see the report's appendix on AI use), so the
+actual elapsed time was much shorter than the plan: all project commits are dated 2026-12-14.
+The order of the work, the gates and the branch per backlog item followed the plan.
 
 ## Responsibilities (RACI)
 
