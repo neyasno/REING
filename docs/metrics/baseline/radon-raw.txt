@@ -1,0 +1,24 @@
+t.py
+    LOC: 343
+    LLOC: 231
+    SLOC: 218
+    Comments: 4
+    Single comments: 16
+    Multi: 44
+    Blank: 65
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 2%
+        (C + M % L): 14%
+** Total **
+    LOC: 343
+    LLOC: 231
+    SLOC: 218
+    Comments: 4
+    Single comments: 16
+    Multi: 44
+    Blank: 65
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 2%
+        (C + M % L): 14%

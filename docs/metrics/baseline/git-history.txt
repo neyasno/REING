@@ -1,0 +1,50 @@
+# git history baseline (tag legacy-baseline, 815ccaf)
+
+## commits per year
+     48 2009
+     17 2010
+     11 2011
+      2 2012
+      2 2013
+      1 2014
+      5 2016
+      2 2018
+      2 2019
+      7 2020
+
+## authors (non-merge commits)
+    73	Steve Losh
+     2	sealion
+     1	Alexar
+     1	Ben White
+     1	Daniel J. Lauk
+     1	Denis Kasak
+     1	Dereckson
+     1	Kevin Bullock
+     1	Max Brenner
+     1	Michael Diamond@Artemis
+     1	Neal Fultz
+     1	Paul Moore
+     1	Shrikant-Sharat
+     1	chanux
+     1	zack
+
+## files by number of commits
+     60 t.py
+      9 README
+      6 bugs
+      5 README.markdown
+      4 tests/finished.t
+      4 tests/errors.t
+      4 tests/editing.t
+      4 tests/basic.t
+      4 .hgtags
+      4 .hgignore
+
+## tags
+815ccaf (HEAD -> master, tag: legacy-baseline, origin/master, origin/HEAD) Merge pull request #23 from nfultz/master
+710d1f0 (origin/pipe_fix) Fix taskline parsing to allow pipes(|) in task
+53df192 (tag: v1.2.0) Sort tasks by ID in the output.
+123fc43 (tag: v1.1.0) Remove extra padding in task files to aid in merging.
+c97f28b (tag: v1.0.0, tag: semver) Add some Cram tests.
+883fa3f Initial commit.
