@@ -1,0 +1,28 @@
+# Local run of the CI steps (Windows 11, Python 3.12), branch ci/B3-pipeline, 2026-12-14T14:46:45+05:00
+
+$ pylint t.py --fail-under=8.5
+------------------------------------------------------------------
+Your code has been rated at 8.82/10 (previous run: 8.82/10, +0.00)
+
+exit=0
+
+$ pytest -v --cov=t --cov-fail-under=90
+.......................                                                  [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name    Stmts   Miss  Cover
+---------------------------
+t.py      195     14    93%
+---------------------------
+TOTAL     195     14    93%
+Required test coverage of 90% reached. Total coverage: 92.82%
+23 passed in 0.33s
+exit=0
+
+$ bandit t.py --skip B324
+exit=0
+
+$ pip-audit -r requirements-dev.txt
+No known vulnerabilities found
+exit=0
