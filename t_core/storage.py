@@ -1,0 +1,98 @@
+"""Task files: paths, the text format and reading / writing."""
+
+from __future__ import with_statement
+
+import hashlib
+import os
+from operator import itemgetter
+
+from t_core.errors import BadFile, InvalidTaskfile
+
+
+def task_id(text):
+    """Return a hash of the given text for use as an id.
+
+    Currently SHA1 hashing is used.  It should be plenty for our purposes.
+
+    """
+    return hashlib.sha1(text.encode('utf-8')).hexdigest()
+
+def task_from_taskline(taskline):
+    """Parse a taskline (from a task file) and return a task.
+
+    A taskline should be in the format:
+
+        summary text ... | meta1:meta1_value,meta2:meta2_value,...
+
+    The task returned will be a dictionary such as:
+
+        { 'id': <hash id>,
+          'text': <summary text>,
+           ... other metadata ... }
+
+    A taskline can also consist of only summary text, in which case the id
+    and other metadata will be generated when the line is read.  This is
+    supported to enable editing of the taskfile with a simple text editor.
+    """
+    if taskline.strip().startswith('#'):
+        return None
+    elif '|' in taskline:
+        text, _, meta = taskline.rpartition('|')
+        task = { 'text': text.strip() }
+        for piece in meta.strip().split(','):
+            label, data = piece.split(':')
+            task[label.strip()] = data.strip()
+    else:
+        text = taskline.strip()
+        task = { 'id': task_id(text), 'text': text }
+    return task
+
+def tasklines_from_tasks(tasks):
+    """Parse a list of tasks into tasklines suitable for writing."""
+
+    tasklines = []
+
+    for task in tasks:
+        meta = [m for m in task.items() if m[0] != 'text']
+        meta_str = ', '.join('%s:%s' % m for m in meta)
+        tasklines.append('%s | %s\n' % (task['text'], meta_str))
+
+    return tasklines
+
+def task_file_paths(taskdir, name):
+    """Return {'tasks': path, 'done': path} for the list `name` in `taskdir`."""
+    paths = {}
+    for kind, filename in (('tasks', name), ('done', '.%s.done' % name)):
+        path = os.path.join(os.path.expanduser(taskdir), filename)
+        if os.path.isdir(path):
+            raise InvalidTaskfile
+        paths[kind] = path
+    return paths
+
+def read_tasks(path):
+    """Return {id: task} for the task file at `path` ({} if it does not exist)."""
+    tasks = {}
+    if os.path.exists(path):
+        try:
+            with open(path, 'r') as tfile:
+                tls = [tl.strip() for tl in tfile if tl]
+                for task in map(task_from_taskline, tls):
+                    if task is not None:
+                        tasks[task['id']] = task
+        except IOError as e:
+            raise BadFile(path, e.strerror)
+    return tasks
+
+def write_tasks(path, tasks, delete_if_empty=False):
+    """Write the tasks (a dict of id -> task) to the file at `path`."""
+    tasks = sorted(tasks.values(), key=itemgetter('id'))
+    if tasks or not delete_if_empty:
+        try:
+            with open(path, 'w') as tfile:
+                for taskline in tasklines_from_tasks(tasks):
+                    tfile.write(taskline)
+        except IOError as e:
+            raise BadFile(path, e.strerror)
+
+    elif not tasks and os.path.isfile(path):
+        os.remove(path)

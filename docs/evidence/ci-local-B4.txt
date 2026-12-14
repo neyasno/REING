@@ -1,0 +1,29 @@
+# Local run of the CI steps (Windows 11, Python 3.12), branch refactor/B4-split-modules, 2026-12-14T14:48:08+05:00
+
+$ pylint t.py t_core --fail-under=8.5
+-----------------------------------
+Your code has been rated at 9.00/10
+
+exit=0
+
+$ pytest -v --cov=t --cov=t_core --cov-fail-under=90
+
+Name                 Stmts   Miss  Cover
+----------------------------------------
+t.py                    59      3    95%
+t_core\__init__.py       0      0   100%
+t_core\errors.py        15      3    80%
+t_core\storage.py       57      4    93%
+t_core\tasks.py         79      2    97%
+----------------------------------------
+TOTAL                  210     12    94%
+Required test coverage of 90% reached. Total coverage: 94.29%
+30 passed in 0.34s
+exit=0
+
+$ bandit -r t.py t_core --skip B324
+exit=0
+
+$ pip-audit -r requirements-dev.txt
+No known vulnerabilities found
+exit=0

@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       # Ratchet: starts at the legacy level (8.82), raised to 9.5 in B6.
-      - run: pylint t.py --fail-under=8.5
+      - run: pylint t.py t_core --fail-under=8.5
 
   tests:
     strategy:
@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
-      - run: pytest -v --cov=t --cov-report=term-missing --cov-fail-under=90
+      - run: pytest -v --cov=t --cov=t_core --cov-report=term-missing --cov-fail-under=90
 
   legacy-cram:
     runs-on: ubuntu-latest
@@ -51,5 +51,5 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       # B324 (SHA1) is the known finding TD11; the skip is removed in B6.
-      - run: bandit t.py --skip B324
+      - run: bandit -r t.py t_core --skip B324
       - run: pip-audit -r requirements-dev.txt
