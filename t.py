@@ -2,8 +2,6 @@
 
 """t is for people that want do things, not organize their tasks."""
 
-from __future__ import print_function
-
 import argparse
 import sys
 
@@ -12,7 +10,7 @@ from t_core.tasks import TaskDict
 
 
 def _die(message):
-    sys.stderr.write('error: %s\n' % message)
+    sys.stderr.write(f'error: {message}\n')
     sys.exit(1)
 
 def _build_parser():
@@ -75,9 +73,9 @@ _COMMANDS = (('finish', _finish), ('remove', _remove),
              ('edit', _edit), ('text', _add))
 
 _ERRORS = {
-    AmbiguousPrefix: lambda e: 'the ID "%s" matches more than one task' % e.prefix,
-    UnknownPrefix: lambda e: 'the ID "%s" does not match any task' % e.prefix,
-    BadFile: lambda e: '%s - %s' % (e.problem, e.path),
+    AmbiguousPrefix: lambda e: f'the ID "{e.prefix}" matches more than one task',
+    UnknownPrefix: lambda e: f'the ID "{e.prefix}" does not match any task',
+    BadFile: lambda e: f'{e.problem} - {e.path}',
 }
 
 
@@ -103,7 +101,7 @@ def _main():
     td = TaskDict(taskdir=options.taskdir, name=options.name)
     try:
         _run(td, options)
-    except tuple(_ERRORS) as e:
+    except (AmbiguousPrefix, UnknownPrefix, BadFile) as e:
         _die(_ERRORS[type(e)](e))
 
 

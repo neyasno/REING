@@ -16,36 +16,36 @@ def _prefixes(ids):
     entire ID will be the prefix.
     """
     ps = {}
-    for id in ids:
-        id_len = len(id)
+    for tid in ids:
+        id_len = len(tid)
         for i in range(1, id_len+1):
             # identifies an empty prefix slot, or a singular collision
-            prefix = id[:i]
-            if (not prefix in ps) or (ps[prefix] and prefix != ps[prefix]):
+            prefix = tid[:i]
+            if (prefix not in ps) or (ps[prefix] and prefix != ps[prefix]):
                 break
         if prefix in ps:
             # if there is a collision
             other_id = ps[prefix]
             for j in range(i, id_len+1):
-                if other_id[:j] == id[:j]:
-                    ps[id[:j]] = ''
+                if other_id[:j] == tid[:j]:
+                    ps[tid[:j]] = ''
                 else:
                     ps[other_id[:j]] = other_id
-                    ps[id[:j]] = id
+                    ps[tid[:j]] = tid
                     break
             else:
                 ps[other_id[:id_len+1]] = other_id
-                ps[id] = id
+                ps[tid] = tid
         else:
             # no collision, can safely add
-            ps[prefix] = id
+            ps[prefix] = tid
     ps = dict(zip(ps.values(), ps.keys()))
     if '' in ps:
         del ps['']
     return ps
 
 
-class TaskDict(object):
+class TaskDict:
     """A set of tasks, both finished and unfinished, for a given list.
 
     The list's files are read from disk when the TaskDict is initialized. They
@@ -69,15 +69,14 @@ class TaskDict(object):
         If no tasks match the prefix an UnknownPrefix exception will be raised.
 
         """
-        matched = [tid for tid in self.tasks.keys() if tid.startswith(prefix)]
+        matched = [tid for tid in self.tasks if tid.startswith(prefix)]
         if len(matched) == 1:
             return self.tasks[matched[0]]
-        elif len(matched) == 0:
+        if not matched:
             raise UnknownPrefix(prefix)
-        elif prefix in matched:
+        if prefix in matched:
             return self.tasks[prefix]
-        else:
-            raise AmbiguousPrefix(prefix)
+        raise AmbiguousPrefix(prefix)
 
     def add_task(self, text):
         """Add a new, unfinished task with the given summary text; return its id."""
@@ -141,7 +140,7 @@ class TaskDict(object):
         lines = []
         for task_id, task in sorted(tasks.items()):
             if grep.lower() in task['text'].lower():
-                p = '%s - ' % labels[task_id].ljust(plen) if not quiet else ''
+                p = f'{labels[task_id].ljust(plen)} - ' if not quiet else ''
                 lines.append(p + task['text'])
         return lines
 

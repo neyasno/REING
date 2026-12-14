@@ -1,7 +1,4 @@
-try:
-    from setuptools import setup
-except:
-    from distutils.core import setup
+from setuptools import setup
 
 setup(
     name='t',
@@ -11,6 +8,7 @@ setup(
     url='https://hg.stevelosh.com/t',
     py_modules=['t'],
     packages=['t_core'],
+    python_requires='>=3.9',
     entry_points={
         'console_scripts': [
             't = t:_main',
