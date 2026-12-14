@@ -1,0 +1,29 @@
+# Local run of the CI steps (Windows 11, Python 3.12), branch fix/B8-utf8-task-files, 2026-12-14T14:54:54+05:00
+
+$ pylint t.py t_core --fail-under=9.5
+-------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 9.91/10, +0.09)
+
+exit=0
+
+$ pytest -v --cov=t --cov=t_core --cov-fail-under=90
+
+Name                 Stmts   Miss  Cover
+----------------------------------------
+t.py                    57      1    98%
+t_core\__init__.py       0      0   100%
+t_core\errors.py        22      0   100%
+t_core\storage.py       65      2    97%
+t_core\tasks.py         80      2    98%
+----------------------------------------
+TOTAL                  224      5    98%
+Required test coverage of 90% reached. Total coverage: 97.77%
+37 passed in 0.43s
+exit=0
+
+$ bandit -r t.py t_core
+exit=0
+
+$ pip-audit -r requirements-dev.txt
+No known vulnerabilities found
+exit=0
