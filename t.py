@@ -68,8 +68,6 @@ def _add(td, options):
     if not options.quiet:
         print(task_id if options.verbose else td.prefixes()[task_id])
 
-# Commands that change the list, in order of precedence: (option, function).
-# When none of the options is given, the tasks are listed.
 _COMMANDS = (('finish', _finish), ('remove', _remove),
              ('edit', _edit), ('text', _add))
 

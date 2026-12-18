@@ -9,8 +9,6 @@ SAMPLE_ONE_ID = "329950673481cb1c19102c982bfc63e745ab4a6f"
 SAMPLE_TWO_ID = "7a4dc18c23f3b890602da09da1690ccfb4c87bd1"
 
 
-# --- adding and listing -------------------------------------------------------
-
 def test_empty_list_prints_nothing_and_creates_no_files(run, tmp_path):
     assert run() == (0, "", "")
     assert not list(tmp_path.iterdir())
@@ -59,8 +57,6 @@ def test_options_and_text_can_be_mixed(run):
     assert run("-q")[1] == "Sample one.\n"
 
 
-# --- task file format ---------------------------------------------------------
-
 def test_task_file_format(run, tmp_path):
     run("Sample one.")
     run("Sample two.")
@@ -108,8 +104,6 @@ def test_separate_lists_in_one_directory(run):
     assert run(list_name="work")[1].endswith("- Work task\n")
 
 
-# --- finishing, removing, editing ---------------------------------------------
-
 def test_finish_moves_task_to_done_file(run, tmp_path):
     run("Sample one.")
     run("Sample two.")
@@ -149,8 +143,6 @@ def test_edit_with_substitution(run):
     assert run()[1].endswith("- Buy cheese\n")
 
 
-# --- errors -------------------------------------------------------------------
-
 def test_unknown_prefix(run):
     run("Sample one.")
     assert run("-f", "BAD") == (1, "", 'error: the ID "BAD" does not match any task\n')
@@ -159,7 +151,7 @@ def test_unknown_prefix(run):
 
 
 def test_ambiguous_prefix(run):
-    for text in ["1", "4", "11"]:  # IDs 356a..., 1b64..., 17ba...
+    for text in ["1", "4", "11"]:
         run(text)
     assert run("-f", "1") == (1, "", 'error: the ID "1" matches more than one task\n')
 

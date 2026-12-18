@@ -19,7 +19,7 @@ def run(tmp_path, monkeypatch, capsys):
         monkeypatch.setattr(sys, "argv", argv)
         code = 0
         try:
-            t._main()  # pylint: disable=protected-access
+            t._main()
         except SystemExit as exc:
             code = exc.code
         out, err = capsys.readouterr()

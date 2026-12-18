@@ -45,7 +45,6 @@ def task_from_taskline(taskline):
             task['text'] = text.strip()
             task.setdefault('id', task_id(task['text']))
             return task
-    # No (valid) metadata: the whole line is the task text.
     text = taskline.strip()
     return {'id': task_id(text), 'text': text}
 

@@ -19,12 +19,10 @@ def _prefixes(ids):
     for tid in ids:
         id_len = len(tid)
         for i in range(1, id_len+1):
-            # identifies an empty prefix slot, or a singular collision
             prefix = tid[:i]
             if (prefix not in ps) or (ps[prefix] and prefix != ps[prefix]):
                 break
         if prefix in ps:
-            # if there is a collision
             other_id = ps[prefix]
             for j in range(i, id_len+1):
                 if other_id[:j] == tid[:j]:
@@ -37,7 +35,6 @@ def _prefixes(ids):
                 ps[other_id[:id_len+1]] = other_id
                 ps[tid] = tid
         else:
-            # no collision, can safely add
             ps[prefix] = tid
     ps = dict(zip(ps.values(), ps.keys()))
     if '' in ps:
